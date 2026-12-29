@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>North Pole Bakery | Website Concept</title>
+<meta name="description" content="Concept site for North Pole Bakery: hand-piped cannoli, pizza, arancini and weekday hot meals on the Danforth in Toronto since 1973.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1F5A3D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ 1. Tokens ============ */
+:root{
+  /* surfaces */
+  --bg:#FBF6EA; --paper:#FFFDF8; --sand:#F4E9CF; --line:#E6D8B8;
+  /* text */
+  --ink:#1E1A14; --muted:#5B5345;
+  /* brand: basil green */
+  --aegean:#1F5A3D; --aegean-deep:#143E2A; --aegean-soft:#E3EEE6;
+  /* brand: golden crust + tomato red */
+  --honey:#E0A93B; --honey-soft:#F8ECCF; --honey-ink:#9A2A22;
+  --sea:#B8342B; --danger:#A3361F; --danger-soft:#FBE6E0;
+  /* type */
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* shape + depth */
+  --r-sm:12px; --r:20px; --r-lg:32px;
+  --shadow-sm:0 2px 8px rgba(60,45,10,.06);
+  --shadow:0 14px 36px -12px rgba(60,45,10,.18);
+  /* spacing (density 4/10) */
+  --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:96px;
+  /* motion */
+  --ease:cubic-bezier(.2,.7,.2,1); --fast:160ms; --med:260ms;
+  --key:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Crect width='8' height='24' fill='%231F5A3D'/%3E%3Crect x='8' width='8' height='24' fill='%23FFFDF8'/%3E%3Crect x='16' width='8' height='24' fill='%23B8342B'/%3E%3C/svg%3E");
+  --key-light:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M0 24L24 0' stroke='%23ffffff' stroke-width='2'/%3E%3C/svg%3E");
+  --logo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='47' fill='%23FFFDF8' stroke='%231F5A3D' stroke-width='5'/%3E%3Ccircle cx='50' cy='50' r='39' fill='none' stroke='%23B8342B' stroke-width='2'/%3E%3Cpath d='M50 14 L54 24 L50 21 L46 24 Z' fill='%23B8342B'/%3E%3Ctext x='50' y='62' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%231F5A3D'%3ENP%3C/text%3E%3Ctext x='50' y='80' text-anchor='middle' font-family='Arial,sans-serif' font-size='8.5' font-weight='700' letter-spacing='2' fill='%23B8342B'%3E1973%3C/text%3E%3C/svg%3E");
+}
+
+/* ============ 2. Base ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-size:1rem;line-height:1.65;background:var(--bg);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;letter-spacing:-.005em;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit}
+img,svg{display:block}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--honey);outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:var(--s6) 0}
+.center{text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--aegean)}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--honey);border-radius:2px}
+.center .eyebrow::after{content:"";width:22px;height:2px;background:var(--honey);border-radius:2px}
+.h2{font-size:clamp(2.1rem,4.4vw,3.3rem);margin:12px 0 14px}
+.lead{color:var(--muted);font-size:1.075rem;max-width:58ch}
+.center .lead{margin-inline:auto}
+.key{height:20px;background:var(--key) repeat-x;background-size:20px 20px;opacity:.5}
+
+/* ============ 3. Buttons ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:999px;border:2px solid transparent;font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer;transition:background-color var(--fast) var(--ease),color var(--fast) var(--ease),border-color var(--fast) var(--ease),transform var(--fast) var(--ease)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--aegean);color:#fff}
+.btn-primary:hover{background:var(--aegean-deep)}
+.btn-honey{background:var(--honey);color:var(--ink)}
+.btn-honey:hover{background:#C99330}
+.btn-ghost{border-color:currentColor;color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn-ghost-light{border-color:rgba(255,255,255,.85);color:#fff;background:transparent}
+.btn-ghost-light:hover{background:#fff;color:var(--aegean-deep)}
+.btn-sm{min-height:44px;padding:10px 18px;font-size:.88rem}
+
+/* ============ 4. Concept notice + header ============ */
+.concept{background:var(--ink);color:#F4E9CF;text-align:center;font-size:.8rem;padding:8px 16px;font-weight:600}
+.concept b{color:var(--honey)}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(251,246,234,.94);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo{background:var(--logo) center/contain no-repeat;flex:none}
+.brand .logo{width:52px;height:49px}
+.brand-name{font-family:var(--serif);font-weight:700;font-size:1.3rem;letter-spacing:.16em;line-height:1}
+.brand-name small{display:block;font-family:var(--sans);font-size:.62rem;letter-spacing:.3em;font-weight:800;color:var(--aegean);margin-top:5px}
+.links{display:flex;align-items:center;gap:4px;list-style:none}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none;transition:background-color var(--fast) var(--ease)}
+.links a:hover{background:var(--sand)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.burger{display:none;width:48px;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;place-items:center}
+.burger svg{width:22px;height:22px}
+.mobile-menu{display:none;border-top:1px solid var(--line);background:var(--bg);padding:8px 20px 20px}
+.mobile-menu a{display:flex;align-items:center;min-height:52px;font-weight:700;font-size:1.05rem;text-decoration:none;border-bottom:1px solid var(--line)}
+.mobile-menu .btn{margin-top:16px;width:100%}
+.mobile-menu.open{display:block}
+
+/* scroll voyage: the boat sails along the header's bottom edge */
+.voyage{position:relative;height:16px;border-bottom:1px solid var(--line)}
+.voyage .sea{position:absolute;left:0;bottom:1px;width:100%;height:12px}
+.wake{position:absolute;inset:0 auto 0 0;width:0;overflow:hidden}
+.wake .sea{width:100vw}
+.boat{position:absolute;left:0;bottom:2px;width:40px;height:28px;transform:translateX(-50%);transform-origin:50% 90%}
+
+/* ============ 5. Hero ============ */
+.hero{position:relative;padding:var(--s5) 0 var(--s5);overflow:hidden}
+.hero::before{content:"";position:absolute;right:-180px;top:-200px;width:620px;height:620px;border-radius:50%;background:radial-gradient(closest-side,var(--honey-soft),transparent);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
+.hero-copy>.greet{margin:0;max-width:none;font-family:var(--serif);font-style:italic;font-size:1.7rem;color:var(--honey-ink);line-height:1.2}
+.greet span{font-family:var(--sans);font-style:normal;font-size:.78rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--aegean);margin-left:10px;vertical-align:middle}
+.hero h1{font-size:clamp(2.7rem,5.6vw,4.6rem);margin:14px 0 20px}
+.hero h1 em{font-style:italic;color:var(--aegean)}
+.hero-copy>p{font-size:1.125rem;color:var(--muted);max-width:46ch;margin-bottom:30px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;padding-top:24px;border-top:1px solid var(--line);list-style:none;font-size:.9rem;font-weight:700;color:var(--muted)}
+.facts li{display:flex;align-items:center;gap:8px}
+.facts svg{width:18px;height:18px;color:var(--aegean)}
+
+/* photo placeholders: clearly marked, on-brand, ready to swap for real photos */
+.ph{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:rgba(30,26,20,.62);font-size:.82rem;font-weight:700;background:
+  radial-gradient(circle at 30% 25%,rgba(255,255,255,.55),transparent 55%),
+  linear-gradient(150deg,#F5DDA2,#E4B05A);overflow:hidden}
+.ph::after{content:"";position:absolute;inset:0;background:var(--key) repeat;background-size:28px;opacity:.035;pointer-events:none}
+.ph svg{width:34px;height:34px;opacity:.55}
+.ph.t2{background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.5),transparent 55%),linear-gradient(150deg,#F2E4BF,#C9964A)}
+.ph.t3{background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.35),transparent 55%),linear-gradient(150deg,#D8C2A2,#7A5434);color:rgba(255,255,255,.85)}
+.ph.t4{background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.45),transparent 55%),linear-gradient(150deg,#CFE3D3,#2F6B4A);color:rgba(255,255,255,.9)}
+
+/* hero slideshow */
+.show{position:relative;border-radius:240px 240px var(--r-lg) var(--r-lg);overflow:hidden;aspect-ratio:4/4.6;box-shadow:var(--shadow);background:var(--sand)}
+.show-track{position:relative;height:100%}
+.show-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.4s ease,visibility 0s linear 1.4s}
+.show-slide.is-active{opacity:1;visibility:visible;transition:opacity 1.4s ease,visibility 0s}
+.show-slide .ph{transform:scale(1.06);transition:transform 7s ease-out}
+.show-slide.is-active .ph{transform:scale(1)}
+.show-dots{display:flex;justify-content:center;gap:2px;margin-top:12px;width:fit-content;margin-inline:auto}
+.show-dots button{width:30px;height:30px;border:none;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.show-dots button::before{content:"";width:8px;height:8px;border-radius:999px;background:var(--line);transition:width var(--med) var(--ease),background-color var(--med) var(--ease)}
+.show-dots button[aria-current="true"]::before{width:24px;background:var(--aegean)}
+.show-slide .ph{position:absolute;inset:0;padding-bottom:120px}
+.show-cap{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(255,253,248,.96);border-radius:var(--r);padding:16px 18px 14px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.show-cap .eyebrow{font-size:.7rem}
+.show-cap .eyebrow::before{display:none}
+.show-cap h3{font-size:clamp(1.3rem,2.2vw,1.65rem);margin-top:4px}
+.show-ctrl{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:14px}
+.show-num{margin-right:auto;font-size:.85rem;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);display:grid;place-items:center;cursor:pointer;color:var(--aegean);transition:background-color var(--fast) var(--ease),color var(--fast) var(--ease)}
+.icon-btn:hover{background:var(--aegean);color:#fff;border-color:var(--aegean)}
+.icon-btn svg{width:18px;height:18px}
+.since{position:absolute;top:28px;right:20px;width:104px;height:104px;border-radius:50%;background:var(--aegean);color:#fff;display:grid;place-content:center;text-align:center;box-shadow:var(--shadow);z-index:2;rotate:-8deg}
+.since b{font-family:var(--serif);font-size:1.9rem;line-height:1}
+.since span{font-size:.62rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;opacity:.9}
+
+/* ============ 6. Today strip (hours never hidden) ============ */
+.today{background:var(--paper);border-block:1px solid var(--line)}
+.today .wrap{display:grid;grid-template-columns:auto 1fr 1fr;gap:16px 40px;align-items:center;padding-block:22px}
+.today h2{font-family:var(--sans);font-size:.78rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.today-loc{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.today-loc strong{font-family:var(--serif);font-size:1.35rem;font-weight:600}
+.today-loc a{font-weight:700;font-size:.9rem;color:var(--aegean);text-underline-offset:3px}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.85rem;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.status i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.is-open{background:var(--aegean-soft);color:var(--aegean-deep)}
+.is-closed{background:var(--danger-soft);color:var(--danger)}
+.is-tbc{background:var(--honey-soft);color:var(--honey-ink)}
+
+/* ============ 7. Reviews ============ */
+.reviews{padding:var(--s5) 0}
+.rev-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:var(--s4)}
+.rev-head .h2{margin-bottom:0}
+.rev-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;list-style:none}
+.rev{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;display:flex;flex-direction:column;gap:12px}
+.stars{display:flex;gap:3px;color:var(--honey)}
+.stars svg{width:16px;height:16px}
+.rev blockquote{font-family:var(--serif);font-size:1.3rem;line-height:1.3;flex:1}
+.rev cite{font-style:normal;font-size:.82rem;font-weight:800;color:var(--aegean);letter-spacing:.04em}
+
+/* ============ 8. Weekly specials ============ */
+.spotlight{background:var(--honey-soft);position:relative}
+.spot-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.spot-img{border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:1/1}
+.spot-img .ph{height:100%;transition:opacity var(--med) var(--ease)}
+.ribbon{display:inline-block;background:var(--honey);color:var(--ink);font-weight:800;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+.spot h2{font-size:clamp(2.3rem,4.6vw,3.6rem);margin:16px 0}
+#louk-desc{color:var(--muted);font-size:1.075rem;margin-bottom:28px;min-height:5.4em}
+.seg-label{font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px;padding:6px;border-radius:999px;background:var(--paper);border:1px solid var(--line);margin-bottom:28px}
+.seg button{min-height:44px;padding:0 20px;border-radius:999px;border:none;background:transparent;font-weight:700;cursor:pointer;transition:background-color var(--fast) var(--ease),color var(--fast) var(--ease)}
+.seg button:hover{background:var(--sand)}
+.seg button[aria-pressed="true"]{background:var(--aegean);color:#fff}
+.mini-quote{border-left:3px solid var(--honey);padding:4px 0 4px 18px;font-family:var(--serif);font-size:1.35rem;font-style:italic;line-height:1.3}
+.mini-quote small{display:block;font-family:var(--sans);font-style:normal;font-size:.82rem;font-weight:700;color:var(--muted);margin-top:6px}
+
+/* ============ 9. Menu ============ */
+.menu{background:var(--bg)}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:32px 0 12px}
+.filters button{min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;font-size:.92rem;cursor:pointer;transition:background-color var(--fast) var(--ease),color var(--fast) var(--ease),border-color var(--fast) var(--ease)}
+.filters button:hover{border-color:var(--aegean)}
+.filters button[aria-pressed="true"]{background:var(--aegean);border-color:var(--aegean);color:#fff}
+.menu-count{font-size:.85rem;color:var(--muted);margin-bottom:28px}
+.sec-head{width:fit-content;max-width:100%;margin-inline:auto}
+.sec-head .filters{margin-bottom:12px}
+.menu .sec-head{margin-bottom:28px}
+.menu .sec-head .menu-count{margin-bottom:0}
+footer .opa{width:fit-content;max-width:calc(100% - 32px);margin:48px auto 0;padding-top:28px}
+footer .foot{margin-top:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px;list-style:none;text-align:left}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.card[hidden]{display:none}
+.card .ph{aspect-ratio:4/3}
+.card-body{padding:18px 20px 22px}
+.card h3{font-size:1.4rem;margin-bottom:6px}
+.card p{font-size:.93rem;color:var(--muted)}
+.tag{position:absolute;top:12px;left:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;background:var(--paper);color:var(--honey-ink);font-size:.74rem;font-weight:800;padding:6px 12px;border-radius:999px;box-shadow:var(--shadow-sm)}
+.tag svg{width:13px;height:13px;color:var(--honey)}
+.cat{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--aegean);margin-bottom:6px}
+
+/* ============ 10. Story ============ */
+.story{background:var(--paper)}
+.story-grid{display:grid;grid-template-columns:.9fr 1fr;gap:64px;align-items:center}
+.story-img{border-radius:var(--r-lg) var(--r-lg) var(--r-lg) 200px;overflow:hidden;aspect-ratio:4/4.7;box-shadow:var(--shadow)}
+.story-img .ph{height:100%}
+.story p{color:var(--muted);font-size:1.05rem}
+.counters{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:12px 44px;margin-top:32px;padding-top:28px;border-top:1px solid var(--line)}
+.counter b{display:block;font-family:var(--serif);font-size:2.9rem;font-weight:600;color:var(--aegean);line-height:1;font-variant-numeric:tabular-nums}
+.counter span{font-size:.85rem;font-weight:700;color:var(--muted)}
+
+/* ============ 11. Catering ============ */
+.cater{padding:var(--s5) 0}
+.cater-card{position:relative;overflow:hidden;background:var(--aegean);color:#fff;border-radius:var(--r-lg);padding:64px 48px;display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:center}
+.cater-card::before{content:"";position:absolute;inset:0;background:var(--key-light) repeat;background-size:28px;opacity:.06;pointer-events:none}
+.cater-card>*{position:relative}
+.cater-card .eyebrow{color:var(--honey-soft)}
+.cater-card h2{font-size:clamp(2rem,3.8vw,3rem);margin:12px 0}
+.cater-card p{color:rgba(255,255,255,.9);max-width:50ch}
+.cater-actions{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+
+/* ============ 12. Visit ============ */
+.visit{background:var(--paper)}
+.locs{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px;text-align:left}
+.loc{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.map{position:relative;height:260px;background:
+  repeating-linear-gradient(0deg,transparent 0 38px,rgba(31,90,61,.08) 38px 40px),
+  repeating-linear-gradient(90deg,transparent 0 38px,rgba(31,90,61,.08) 38px 40px),#EAF3F0}
+.map iframe{position:relative;z-index:1;width:100%;height:100%;border:0}
+.map-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--aegean);font-weight:800;font-size:.88rem}
+.map-fallback svg{width:32px;height:32px}
+.loc-info{padding:26px 28px 28px;flex:1;display:flex;flex-direction:column;gap:14px}
+.loc-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.loc h3{font-size:2rem}
+.addr{font-style:normal;line-height:1.6}
+.addr a{color:var(--aegean);font-weight:800;text-underline-offset:3px}
+.loc-note{color:var(--muted);font-size:.95rem}
+.hours{width:100%;font-size:.93rem;border-collapse:collapse}
+.hours caption{text-align:left;font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding-bottom:6px}
+.hours th,.hours td{padding:7px 0;border-bottom:1px dashed var(--line);font-weight:500;text-align:left}
+.hours td{text-align:right;font-variant-numeric:tabular-nums}
+.hours tr.is-today th,.hours tr.is-today td{font-weight:800;color:var(--aegean-deep)}
+.hours tr.is-today th::after{content:" · today";font-weight:700;color:var(--aegean)}
+.loc-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+
+/* ============ 13. Follow ============ */
+.follow{background:var(--bg)}
+.socials{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;list-style:none}
+.social{display:flex;align-items:center;gap:16px;text-align:left;text-decoration:none;background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);padding:20px 22px;transition:border-color var(--fast) var(--ease),background-color var(--fast) var(--ease)}
+.social:hover{border-color:var(--aegean);background:var(--aegean-soft)}
+.ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;flex:none}
+.ico svg{width:26px;height:26px}
+.ig{background:linear-gradient(135deg,#F9A03F,#E2497A,#8A3AB9)}.tt-i{background:#111}.fb{background:#1877F2}
+.social h3{font-family:var(--sans);font-size:1.05rem;font-weight:800}
+.social p{color:var(--muted);font-size:.9rem}
+.social .arrow{margin-left:auto;width:20px;height:20px;color:var(--aegean)}
+.vids{display:flex;gap:18px;justify-content:center;margin-top:32px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.vid{flex:0 0 auto;width:200px;scroll-snap-align:start}
+.vid-frame{width:200px;height:357px;overflow:hidden;border-radius:18px;background:var(--sand)}
+.vid iframe{width:325px;height:580px;border:0;transform:scale(.6154);transform-origin:0 0}
+.vid figcaption{font-size:.85rem;font-weight:700;color:var(--muted);margin-top:10px}
+
+/* ============ 14. Footer ============ */
+footer{background:var(--aegean-deep);color:#fff}
+footer .key{background-image:var(--key-light);opacity:.18}
+.opa{font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(3.2rem,9vw,6rem);text-align:center;color:var(--honey-soft);line-height:1;padding-top:56px}
+.opa small{display:block;font-family:var(--sans);font-style:normal;font-size:.8rem;letter-spacing:.28em;text-transform:uppercase;font-weight:800;color:#fff;opacity:.85;margin-top:26px}
+.foot{display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px;padding:44px 0 32px}
+.foot .brand .logo{background-color:#fff;border-radius:6px}
+.foot .brand-name small{color:var(--honey-soft)}
+.foot-tag{max-width:46ch;color:rgba(255,255,255,.88)}
+.foot-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;width:100%;max-width:860px;padding:28px 0;border-block:1px solid rgba(255,255,255,.18)}
+.foot-cols h3{font-family:var(--sans);font-size:.75rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--honey-soft);margin-bottom:10px}
+.foot-cols p{font-size:.93rem;margin-bottom:6px}
+.foot-cols a{text-decoration:none}
+.foot-cols a:hover{text-decoration:underline;text-underline-offset:3px}
+.foot-icons{display:flex;gap:10px}
+.foot-icons a{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;transition:background-color var(--fast) var(--ease),color var(--fast) var(--ease)}
+.foot-icons a:hover{background:var(--honey);color:var(--ink)}
+.foot-icons svg{width:20px;height:20px}
+.copy{text-align:center;font-size:.82rem;color:rgba(255,255,255,.75);padding-bottom:32px}
+.to-top{position:fixed;right:20px;bottom:20px;z-index:60;width:52px;height:52px;border-radius:50%;border:none;background:var(--aegean);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity var(--med) var(--ease),transform var(--med) var(--ease),visibility var(--med)}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top svg{width:20px;height:20px}
+
+/* ============ 15. Reveal (only when JS runs, never hides content otherwise) ============ */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity 600ms var(--ease),transform 600ms var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ============ 16. Responsive (375 / 768 / 1024 / 1440) ============ */
+@media (max-width:1080px){
+  .links a{padding:0 10px;font-size:.86rem}
+  .rev-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+  section{padding:var(--s5) 0}
+  .links,.nav-cta{display:none}
+  .burger{display:grid}
+  .hero{padding-top:var(--s4)}
+  .hero-grid,.spot-grid,.story-grid,.locs,.cater-card{grid-template-columns:1fr}
+  .hero-grid{gap:40px}
+  .show{aspect-ratio:4/4.4;border-radius:180px 180px var(--r-lg) var(--r-lg)}
+  .today .wrap{grid-template-columns:1fr;gap:12px}
+  .spot-grid,.story-grid{gap:36px}
+  .spot-img{aspect-ratio:4/3}
+  .story-img{aspect-ratio:4/3;border-radius:var(--r-lg)}
+  .cater-card{padding:44px 28px}
+  .socials{grid-template-columns:1fr}
+  .vids{justify-content:flex-start}
+  .foot-cols{grid-template-columns:1fr;gap:22px}
+}
+@media (max-width:560px){
+  .brand-name{font-size:1.1rem;letter-spacing:.12em}
+  .brand .logo{width:44px;height:42px}
+  .rev-grid{grid-template-columns:1fr}
+  .hero-btns .btn{flex:1 1 100%}
+  .greet span{display:block;margin:6px 0 0}
+  .counters{grid-template-columns:repeat(3,1fr);gap:12px 18px}
+  .counter b{font-size:2.2rem}
+  .since{width:88px;height:88px;top:18px;right:14px}
+  .since b{font-size:1.6rem}
+  .loc-info{padding:22px}
+}
+
+
+/* ---- round 6 ---- */
+.hero-media{position:relative;min-width:0}
+.hero-locs{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+.hero-locs li{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:3px}
+.hl-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin-bottom:4px}
+.hl-top strong{font-family:var(--serif);font-size:1.35rem;font-weight:600;line-height:1.1}
+.hero-locs .status{font-size:.74rem;padding:4px 10px}
+.hl-addr{color:var(--muted);font-size:.93rem}
+.hero-locs a{font-weight:800;color:var(--aegean);text-underline-offset:3px;width:fit-content;padding-block:4px}
+.filter-select{display:none}
+.filter-select select{font:inherit;font-size:16px;font-weight:700;color:var(--ink);min-height:48px;width:100%;padding:0 44px 0 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%230F6E66' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center/20px;appearance:none;-webkit-appearance:none;cursor:pointer}
+.filter-select select:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
+.reviews{padding:56px 0}
+.reviews .h2{font-size:clamp(1.8rem,3.2vw,2.4rem)}
+.rev-head{margin-bottom:24px}
+.rev-grid{gap:14px}
+.rev{padding:18px 18px 16px;gap:8px;border-radius:16px}
+.rev .stars svg{width:14px;height:14px}
+.rev blockquote{font-size:1.12rem;line-height:1.35}
+.rev cite{font-size:.78rem}
+@media (max-width:900px){
+  .spot-grid{display:flex;flex-direction:column;gap:0}
+  .spot{display:contents}
+  .spot .ribbon{order:1;align-self:flex-start}
+  .spot h2{order:2;margin:12px 0 18px}
+  .spot-img{order:3;width:100%;aspect-ratio:4/3;margin-bottom:22px}
+  .seg-label{order:4;margin-bottom:8px}
+  .seg{order:5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin-bottom:16px}
+  .seg button{padding:0 6px;font-size:.92rem}
+  #louk-desc{order:6;min-height:0;margin-bottom:22px}
+  .mini-quote{order:7}
+}
+@media (max-width:600px){
+  .filters{display:none}
+  .filter-select{display:flex;flex-direction:column;align-items:stretch;gap:6px;text-align:left;margin:24px auto 10px;max-width:420px}
+  .filter-select span{font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+}
+@media (max-width:560px){
+  .hero-locs{grid-template-columns:1fr}
+  .rev-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:0 20px 8px;scroll-padding-inline:20px;scrollbar-width:none}
+  .rev-grid::-webkit-scrollbar{display:none}
+  .rev{flex:0 0 80%;scroll-snap-align:start}
+}
+
+/* ---- catering page ---- */
+.back{display:flex;width:fit-content;align-items:center;gap:8px;min-height:44px;font-weight:700;color:var(--aegean);text-decoration:none;margin-bottom:8px}
+.back svg{width:18px;height:18px}
+.cp-hero{padding:var(--s5) 0}
+.cp-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.cp-hero h1{font-size:clamp(2.4rem,5vw,4rem);margin:12px 0 18px}
+.cp-hero .lead{font-size:1.1rem}
+.cp-img{border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/3.4;box-shadow:var(--shadow)}
+.cp-img .ph{height:100%}
+.cp-what{background:var(--paper)}
+.cp-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;margin-top:28px}
+.cp-cols li{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 20px}
+.cp-cols h3{font-size:1.5rem;margin-bottom:6px}
+.cp-cols p{color:var(--muted)}
+.cp-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;margin-top:28px;counter-reset:step}
+.cp-steps li{counter-increment:step;display:flex;gap:14px;align-items:flex-start}
+.cp-steps li::before{content:counter(step);flex:none;width:40px;height:40px;border-radius:50%;background:var(--aegean);color:#fff;display:grid;place-items:center;font-weight:800}
+.cp-steps strong{display:block;font-size:1.02rem;margin-bottom:2px}
+.cp-steps p{color:var(--muted);font-size:.95rem}
+.cp-contact{background:var(--bg)}
+.cp-locs{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:28px}
+.cp-loc{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px 28px;display:flex;flex-direction:column;gap:14px}
+.cp-loc h3{font-size:1.9rem}
+.cp-lines{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;align-items:baseline}
+.cp-lines dt{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.cp-lines dd{font-size:1.05rem;font-weight:600;overflow-wrap:anywhere}
+.cp-lines a{color:var(--aegean);font-weight:800;text-underline-offset:3px}
+@media (max-width:900px){
+  .cp-grid,.cp-locs{grid-template-columns:1fr}
+  .cp-grid{gap:32px}
+  .cp-cols,.cp-steps{grid-template-columns:1fr}
+}
+
+/* ============ 17. Reduced motion ============ */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:1ms!important;animation-duration:1ms!important}
+  .js .reveal{opacity:1;transform:none}
+}
+
+/* ============ North Pole additions ============ */
+.price{margin-top:10px;font-weight:800;color:var(--honey-ink);font-size:.92rem}
+.seg.days{flex-wrap:wrap}
+.seg.days button{padding:0 16px}
+.day-menu{margin:18px 0 22px}
+.day-list{list-style:none;border-top:1px solid var(--line)}
+.day-list li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:1.05rem}
+.day-list b{color:var(--honey-ink);white-space:nowrap}
+.day-list small{display:block;color:var(--muted);font-size:.85rem}
+.locs.one,.cp-locs.one{grid-template-columns:1fr;max-width:760px;margin-inline:auto}
+.locs.one .loc{flex-direction:row}
+.locs.one .map{flex:1 1 50%;min-height:340px;height:auto;aspect-ratio:auto;align-self:stretch}
+.locs.one .loc-info{flex:1 1 50%}
+@media (max-width:760px){.locs.one .loc{flex-direction:column}.locs.one .map{min-height:240px}}
+.hero-locs.one{grid-template-columns:1fr;max-width:420px}
+.hours tr.is-closed td{color:var(--danger)}
+@media (max-width:560px){.seg.days{display:grid;grid-template-columns:repeat(5,1fr);border-radius:18px}.seg.days button{padding:0 4px;font-size:.9rem}.day-list b{white-space:normal;text-align:right}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 3h4l2 5-2.5 1.5a11 11 0 005 5L15 12l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 20h4L19 9l-4-4L4 16v4z"/></symbol>
+    <symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="tt" viewBox="0 0 24 24"><path fill="currentColor" d="M14 3h3c.3 2 1.7 3.6 4 3.8v3.1c-1.5 0-2.9-.4-4-1.2V15a6 6 0 11-6-6v3.2a2.8 2.8 0 102.9 2.8z"/></symbol>
+    <symbol id="fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.5H16l.4-3H13.5V8.7c0-.9.3-1.5 1.5-1.5h1.6V4.5c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.2H8v3h2.5V21z"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="chevl" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ico-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M6 14l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.8 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.7 1.2-1.6 2.8-2.7 4.8-2.7 3.4 0 5.6 3.3 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  </defs>
+</svg>
+
+<div class="concept" role="note" id="top">Website concept by <b>Kawla Mohamed</b> for North Pole Bakery. This is a preview, not the official site.</div>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="North Pole Bakery, back to top">
+      <span class="logo" role="img" aria-label="North Pole Bakery logo"></span>
+      <span class="brand-name">NORTH POLE<small>BAKERY · SINCE 1973</small></span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="links">
+        <li><a href="#top">Home</a></li>
+        <li><a href="#specials">Weekly Specials</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#locations">Visit</a></li>
+        <li><a href="catering.html">Catering</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="burger" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><svg aria-hidden="true"><use href="#ico-menu"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
+    <a href="#top">Home</a><a href="#specials">Weekly Specials</a><a href="#menu">Menu</a><a href="#story">Our Story</a><a href="#reviews">Reviews</a><a href="#locations">Visit</a><a href="catering.html">Catering</a>
+  </nav>
+  <div class="voyage" aria-hidden="true">
+    <svg class="sea" viewBox="0 0 1200 14" preserveAspectRatio="none"><path d="M0 7 H1200" fill="none" stroke="#E6D8B8" stroke-width="2" stroke-dasharray="14 10"/></svg>
+    <div class="wake"><svg class="sea" viewBox="0 0 1200 14" preserveAspectRatio="none"><path d="M0 5 H1200" stroke="#1F5A3D" stroke-width="2.4"/><path d="M0 9 H1200" stroke="#B8342B" stroke-width="2.4"/></svg></div>
+    <svg class="boat" viewBox="0 0 48 34"><circle cx="11" cy="27" r="5" fill="none" stroke="#2A2420" stroke-width="2.4"/><circle cx="37" cy="27" r="5" fill="none" stroke="#2A2420" stroke-width="2.4"/><path d="M11 27 L18 27 Q20 17 30 17 L35 17 Q40 18 41 27" fill="#B8342B"/><path d="M30 17 L33 8 L37 8" fill="none" stroke="#2A2420" stroke-width="2" stroke-linecap="round"/><path d="M14 21 Q16 14 24 15 L24 18 Q18 18 17 22 Z" fill="#1F5A3D"/><circle cx="41" cy="20" r="1.6" fill="#E0A93B"/></svg>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy reveal">
+      <p class="greet">Benvenuti!<span>Welcome in</span></p>
+      <h1 id="hero-title">Cannoli, hot meals and a <em>nonna's welcome</em></h1>
+      <p>Lucy and her family have been baking Italian classics on the Danforth since 1973. Stop in for a cannolo and an espresso, or pick up tonight's dinner.</p>
+      <ul class="hero-locs one" aria-label="Our location">
+        <li>
+          <div class="hl-top"><strong>The Danforth</strong><span class="status" data-status="dan"><i aria-hidden="true"></i><span>Checking hours</span></span></div>
+          <span class="hl-addr">1210 Danforth Ave · near Greenwood Station</span>
+          <a href="tel:+14164666435">(416) 466-6435</a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="reveal hero-media">
+      <div class="since" aria-hidden="true"><div><span>Since</span><br><b>1973</b></div></div>
+      <div class="show" role="region" aria-roledescription="carousel" aria-label="Photos from North Pole Bakery">
+        <div class="show-track">
+          <div class="show-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 4"><div class="ph"><svg aria-hidden="true"><use href="#camera"/></svg>Photo: ricotta cannoli</div><div class="show-cap"><div><span class="eyebrow">Fan favourite</span><h3>Cannoli, filled the moment you order</h3></div></div></div>
+          <div class="show-slide" role="group" aria-roledescription="slide" aria-label="2 of 4"><div class="ph t2"><svg aria-hidden="true"><use href="#camera"/></svg>Photo: pizza and focaccia</div><div class="show-cap"><div><span class="eyebrow">Fresh every day</span><h3>Pizza by the slice and focaccia</h3></div></div></div>
+          <div class="show-slide" role="group" aria-roledescription="slide" aria-label="3 of 4"><div class="ph t3"><svg aria-hidden="true"><use href="#camera"/></svg>Photo: lasagna and pasta</div><div class="show-cap"><div><span class="eyebrow">Monday to Friday</span><h3>A different hot meal every weekday</h3></div></div></div>
+          <div class="show-slide" role="group" aria-roledescription="slide" aria-label="4 of 4"><div class="ph t4"><svg aria-hidden="true"><use href="#camera"/></svg>Photo: the bakery on the Danforth</div><div class="show-cap"><div><span class="eyebrow">Since 1973</span><h3>A Danforth institution for 50 years</h3></div></div></div>
+        </div>
+      </div>
+      <div class="show-dots" aria-label="Choose a photo"></div>
+    </div>
+  </div>
+</section>
+
+<div class="key" aria-hidden="true"></div>
+
+<!-- WEEKLY SPECIALS -->
+<section id="specials" class="spotlight" aria-labelledby="louk-title">
+  <div class="wrap spot-grid">
+    <div class="spot-img reveal"><div class="ph" id="louk-img"><svg aria-hidden="true"><use href="#camera"/></svg><span>Photo: spaghetti and lasagna</span></div></div>
+    <div class="spot reveal">
+      <span class="ribbon">Hot meals, Monday to Friday</span>
+      <h2 id="louk-title">What's cooking this week</h2>
+      <p class="seg-label" id="top-label">Pick a day</p>
+      <div class="seg days" role="group" aria-labelledby="top-label">
+        <button aria-pressed="true" data-top="monday">Mon</button>
+        <button aria-pressed="false" data-top="tuesday">Tue</button>
+        <button aria-pressed="false" data-top="wednesday">Wed</button>
+        <button aria-pressed="false" data-top="thursday">Thu</button>
+        <button aria-pressed="false" data-top="friday">Fri</button>
+      </div>
+      <div id="louk-desc" class="day-menu" aria-live="polite">
+        <ul class="day-list">
+          <li><span>Spaghetti</span><b>$12.50</b></li>
+          <li><span>Lasagna</span><b>$14.00</b></li>
+        </ul>
+      </div>
+      <figure class="mini-quote"><div class="stars" role="img" aria-label="5 out of 5 stars" style="margin-bottom:8px"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><blockquote>“The daily specials are the real standout.”</blockquote><small>Google review</small></figure>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="menu" aria-labelledby="menu-title">
+  <div class="wrap center">
+    <div class="sec-head">
+    <span class="eyebrow">Available every day</span>
+    <h2 class="h2" id="menu-title">From the counter</h2>
+    <p class="lead">Old-school Italian recipes, made the same way for fifty years. Call ahead for pickup.</p>
+    <div class="filters" role="group" aria-label="Filter the menu">
+      <button aria-pressed="true" data-filter="all">Everything</button>
+      <button aria-pressed="false" data-filter="fav">Fan Favourites</button>
+      <button aria-pressed="false" data-filter="sweet">Desserts</button>
+      <button aria-pressed="false" data-filter="snack">Pizza &amp; Snacks</button>
+      <button aria-pressed="false" data-filter="sandwich">Sandwiches</button>
+      <button aria-pressed="false" data-filter="drinks">Coffee</button>
+    </div>
+    <label class="filter-select" for="menu-select"><span>Show</span>
+      <select id="menu-select">
+        <option value="all">Everything</option>
+        <option value="fav">Fan Favourites</option>
+        <option value="sweet">Desserts</option>
+        <option value="snack">Pizza &amp; Snacks</option>
+        <option value="sandwich">Sandwiches</option>
+        <option value="drinks">Coffee</option>
+      </select>
+    </label>
+    <p class="menu-count" id="menu-count" aria-live="polite">Showing all 12 items</p>
+    </div>
+    <ul class="grid">
+      <li class="card reveal" data-cat="sweet" data-fav><span class="tag"><svg aria-hidden="true"><use href="#heart"/></svg>Fan Favourite</span><div class="ph"><svg aria-hidden="true"><use href="#camera"/></svg>Photo: Cannoli</div><div class="card-body"><span class="cat">Dessert</span><h3>Ricotta Cannoli</h3><p>Crisp shells, piped full of sweet ricotta right when you order.</p><p class="price">Small $3 · Large $4</p></div></li>
+      <li class="card reveal" data-cat="sweet" data-fav><span class="tag"><svg aria-hidden="true"><use href="#heart"/></svg>Fan Favourite</span><div class="ph t2"><svg aria-hidden="true"><use href="#camera"/></svg>Photo: Rum balls and cookies</div><div class="card-body"><span class="cat">Dessert</span><h3>Rum Balls &amp; Cookies</h3><p>Dense chocolate rum balls and almond cookies topped with a cherry.</p><p class="price">Ask in store</p></div></li>
+      <li class="card reveal" data-cat="snack" data-fav><span class="tag"><svg aria-hidden="true"><use href="#heart"/></svg>Fan Favourite</span><div class="ph t2"><svg aria-hidden="true"><use href="#camera"/></svg>Photo: Arancini</div><div class="card-body"><span class="cat">Snack</span><h3>Arancini</h3><p>Golden rice balls, crispy outside, with a meat or cheese filling.</p><p class="price">Ask in store</p></div></li>
+      <li class="card reveal" data-cat="snack"><div class="ph"><svg aria-hidden="true"><use href="#camera"/></svg>Photo: Pizza slice</div><div class="card-body"><span class="cat">Pizza</span><h3>Pizza Slice</h3><p>Pepperoni or veggie, by the slice.</p><p class="price">$4.00</p></div></li>
+      <li class="card reveal" data-cat="snack"><div class="ph t2"><svg aria-hidden="true"><use href="#camera"/></svg>Photo: Focaccia</div><div class="card-body"><span class="cat">Bread</span><h3>Focaccia</h3><p>Tomato or white, soft and golden.</p><p class="price">$5.00</p></div></li>
+      <li class="card reveal" data-cat="snack"><div class="ph"><svg aria-hidden="true"><use href="#camera"/></svg>Photo: Mini pizza</div><div class="card-body"><span class="cat">Pizza</span><h3>Mini Pizza</h3><p>A whole little pizza, just for you.</p><p class="price">$6.00</p></div></li>
+      <li class="card reveal" data-cat="snack"><div class="ph t3"><svg aria-hidden="true"><use href="#camera"/></svg>Photo: Meatballs</div><div class="card-body"><span class="cat">Snack</span><h3>Meatballs</h3><p>Slow-cooked in tomato sauce, sold by the piece.</p><p class="price">$2.50 each</p></div></li>
+      <li class="card reveal" data-cat="sandwich" data-fav><span class="tag"><svg aria-hidden="true"><use href="#heart"/></svg>Fan Favourite</span><div class="ph t3"><svg aria-hidden="true"><use href="#camera"/></svg>Photo: Veal sandwich</div><div class="card-body"><span class="cat">Sandwich</span><h3>Veal or Chicken Cutlet</h3><p>Breaded cutlet on a fresh bun with tomato sauce.</p><p class="price">Veal $15 · Chicken $18</p></div></li>
+      <li class="card reveal" data-cat="sandwich"><div class="ph"><svg aria-hidden="true"><use href="#camera"/></svg>Photo: Meatball sandwich</div><div class="card-body"><span class="cat">Sandwich</span><h3>Meatball or Sausage</h3><p>Hearty, saucy and made to order.</p><p class="price">Meatball $14 · Sausage $12</p></div></li>
+      <li class="card reveal" data-cat="sandwich"><div class="ph t2"><svg aria-hidden="true"><use href="#camera"/></svg>Photo: Fried peppers sandwich</div><div class="card-body"><span class="cat">Vegetarian</span><h3>Fried Peppers</h3><p>Sweet fried peppers on a fresh bun.</p><p class="price">$7.00</p></div></li>
+      <li class="card reveal" data-cat="drinks"><div class="ph t3"><svg aria-hidden="true"><use href="#camera"/></svg>Photo: Espresso</div><div class="card-body"><span class="cat">Coffee</span><h3>Espresso &amp; Brewed</h3><p>A proper Italian espresso, or a cup of brewed coffee.</p><p class="price">$2.50</p></div></li>
+      <li class="card reveal" data-cat="drinks"><div class="ph t3"><svg aria-hidden="true"><use href="#camera"/></svg>Photo: Cappuccino</div><div class="card-body"><span class="cat">Coffee</span><h3>Cappuccino or Latte</h3><p>The perfect partner for a cannolo.</p><p class="price">$4.00</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story" class="story" aria-labelledby="story-title">
+  <div class="wrap story-grid">
+    <div class="story-img reveal"><div class="ph t4"><svg aria-hidden="true"><use href="#camera"/></svg>Photo: Lucy behind the counter</div></div>
+    <div class="reveal">
+      <span class="eyebrow">Our story</span>
+      <h2 class="h2" id="story-title">Fifty years of feeding the neighbourhood</h2>
+      <p>In 1973, Lucy Loizzo and her family came across a little bakery on the Danforth called North Pole. They kept the name and the bread, then filled the shelves with everything they cooked at home: pasta, hot dishes, cookies and pastries. Five decades later, Lucy is still behind the counter, the cannoli are still filled to order, and regulars still stop in for an espresso and a chat.</p>
+      <div class="counters">
+        <div class="counter"><b data-count="1973">1973</b><span>The year we started</span></div>
+        <div class="counter"><b data-count="50" data-suffix="+">50+</b><span>Years of baking</span></div>
+        <div class="counter"><b data-count="5">5</b><span>Hot meals a week</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="reviews" aria-labelledby="rev-title">
+  <div class="wrap">
+    <div class="rev-head reveal">
+      <div>
+        <span class="eyebrow">Kind words</span>
+        <h2 class="h2" id="rev-title">What our neighbours are saying</h2>
+      </div>
+      <a href="https://search.google.com/local/writereview?placeid=ChIJv6SW2nzM1IkRJbG3I0fAG4A" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"><svg aria-hidden="true"><use href="#pen"/></svg>Leave a Google Review<span class="sr-only"> (opens in a new tab)</span></a>
+    </div>
+    <ul class="rev-grid">
+      <li class="rev reveal"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><blockquote>“The best hand-piped ricotta cannoli you'll ever have.”</blockquote><cite>Google review</cite></li>
+      <li class="rev reveal"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><blockquote>“Everything here is fantastic.”</blockquote><cite>Google review</cite></li>
+      <li class="rev reveal"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><blockquote>“An institution in the neighbourhood.”</blockquote><cite>Google review</cite></li>
+      <li class="rev reveal"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><blockquote>“Delicious arancini, very good pastries.”</blockquote><cite>Google review</cite></li>
+    </ul>
+  </div>
+</section>
+
+<!-- CATERING -->
+<section class="cater" aria-labelledby="cater-title">
+  <div class="wrap">
+    <div class="cater-card reveal">
+      <div>
+        <span class="eyebrow">Cakes &amp; catering</span>
+        <h2 id="cater-title">Family-size meals and cakes for every occasion</h2>
+        <p>Trays of pasta, cakes for birthdays and catering for family get-togethers and office lunches. Call ahead and we'll have it ready.</p>
+      </div>
+      <div class="cater-actions">
+        <a href="catering.html" class="btn btn-honey">See Catering<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="tel:+14164666435" class="btn btn-ghost-light"><svg aria-hidden="true"><use href="#phone"/></svg>(416) 466-6435</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="locations" class="visit" aria-labelledby="visit-title">
+  <div class="wrap center">
+    <div class="sec-head">
+    <span class="eyebrow">Visit us</span>
+    <h2 class="h2" id="visit-title">Come say ciao</h2>
+    </div>
+    <div class="locs one">
+      <article class="loc reveal" aria-labelledby="loc-dan">
+        <div class="map"><div class="map-fallback"><svg aria-hidden="true"><use href="#pin"/></svg>1210 Danforth Ave</div><iframe loading="lazy" title="Map of North Pole Bakery" src="https://www.google.com/maps?q=North+Pole+Bakery+1210+Danforth+Ave+Toronto&z=16&output=embed"></iframe></div>
+        <div class="loc-info">
+          <div class="loc-top"><h3 id="loc-dan">The Danforth</h3><span class="status" data-status="dan"><i aria-hidden="true"></i><span>Checking hours</span></span></div>
+          <address class="addr">1210 Danforth Ave<br>Toronto, ON M4J 1M6<br><a href="tel:+14164666435">(416) 466-6435</a></address>
+          <p class="loc-note">Near Danforth and Greenwood, a short walk from Greenwood Station. Takeout only, so call ahead and we'll have your order ready.</p>
+          <table class="hours" data-hours="dan"><caption>Opening hours</caption><tbody></tbody></table>
+          <div class="loc-btns">
+            <a href="https://www.google.com/maps/place/?q=place_id:ChIJv6SW2nzM1IkRJbG3I0fAG4A" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><svg aria-hidden="true"><use href="#pin"/></svg>Get Directions<span class="sr-only"> (opens Google Maps)</span></a>
+            <a href="tel:+14164666435" class="btn btn-ghost btn-sm"><svg aria-hidden="true"><use href="#phone"/></svg>Call to order</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="key" aria-hidden="true"></div>
+  <p class="opa"><span lang="it">A presto!</span><small>See you soon</small></p>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#top" class="brand" aria-label="North Pole Bakery, back to top"><span class="logo" role="img" aria-label="North Pole Bakery logo"></span><span class="brand-name">NORTH POLE<small>BAKERY</small></span></a>
+      <p class="foot-tag">Cannoli, pizza and family-style Italian cooking on the Danforth since 1973. <span lang="it">Grazie</span> for stopping by.</p>
+      <div class="foot-cols">
+        <div>
+          <h3>Find us</h3>
+          <p><a href="https://www.google.com/maps/place/?q=place_id:ChIJv6SW2nzM1IkRJbG3I0fAG4A" target="_blank" rel="noopener">1210 Danforth Ave<br>Toronto, ON M4J 1M6</a></p>
+          <p><a href="tel:+14164666435">(416) 466-6435</a></p>
+        </div>
+        <div>
+          <h3>Hours</h3>
+          <p>Mon to Fri: 8am – 6pm</p>
+          <p>Saturday: 8am – 5pm</p>
+          <p>Sunday: Closed</p>
+        </div>
+        <div>
+          <h3>Order ahead</h3>
+          <p>Cakes for every occasion</p>
+          <p>Family-size meals</p>
+          <p><a href="catering.html">Catering services</a></p>
+        </div>
+      </div>
+      <div class="foot-icons">
+        <a href="tel:+14164666435" aria-label="Call us"><svg aria-hidden="true"><use href="#phone"/></svg></a>
+        <a href="https://www.google.com/maps/place/?q=place_id:ChIJv6SW2nzM1IkRJbG3I0fAG4A" target="_blank" rel="noopener" aria-label="Directions"><svg aria-hidden="true"><use href="#pin"/></svg></a>
+      </div>
+    </div>
+    <p class="copy">Website concept by Kawla Mohamed. Preview only.</p>
+  </div>
+</footer>
+
+
+<button class="to-top" aria-label="Back to top"><svg aria-hidden="true"><use href="#up"/></svg></button>
+
+<script>
+document.documentElement.classList.add('js');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Mobile menu
+(() => {
+  const btn = document.querySelector('.burger'), menu = document.getElementById('mobile-menu');
+  const set = open => {
+    menu.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    btn.querySelector('use').setAttribute('href', open ? '#close' : '#ico-menu');
+  };
+  btn.addEventListener('click', () => set(!menu.classList.contains('open')));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { set(false); btn.focus(); } });
+})();
+
+// Menu filters: buttons on laptops, dropdown on phones
+(() => {
+  const btns = [...document.querySelectorAll('.filters button')], cards = [...document.querySelectorAll('.grid .card')];
+  const count = document.getElementById('menu-count'), select = document.getElementById('menu-select');
+  if (!count) return;
+  const names = {all:'all', fav:'fan favourites', sweet:'desserts', snack:'pizza and snacks', sandwich:'sandwiches', drinks:'coffee'};
+  const filterMenu = f => {
+    btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === f));
+    if (select) select.value = f;
+    let n = 0;
+    cards.forEach(c => {
+      const show = f === 'all' || (f === 'fav' ? c.hasAttribute('data-fav') : c.dataset.cat === f);
+      c.hidden = !show; if (show) { n++; c.classList.add('in'); }
+    });
+    count.textContent = f === 'all' ? 'Showing all ' + n + ' items' : 'Showing ' + n + ' ' + names[f];
+  };
+  btns.forEach(b => b.addEventListener('click', () => filterMenu(b.dataset.filter)));
+  if (select) select.addEventListener('change', () => filterMenu(select.value));
+})();
+
+// Weekly specials: pick a day
+(() => {
+  const img = document.getElementById('louk-img'), desc = document.getElementById('louk-desc');
+  if (!img) return;
+  const DAYS = {
+    monday:   ['Photo: spaghetti and lasagna',          [['Spaghetti','$12.50'],['Lasagna','$14.00']]],
+    tuesday:  ['Photo: pasta rapini and shepherd\'s pie',[['Pasta rapini','S $13 · M $16 · L $21'],['Shepherd\'s pie','$14.00']]],
+    wednesday:['Photo: ravioli',                         [['Ravioli, meat or cheese','S $13 · M $16 · L $21'],['Gnocchi and beans','$14.00']]],
+    thursday: ['Photo: roast chicken plate',             [['Pasta with broccoli','S $13 · M $16 · L $21'],['Roast chicken combination plate','$17.00']]],
+    friday:   ['Photo: eggplant parmesan',               [['Gnocchi or tortellini','S $13 · M $16 · L $21'],['Eggplant parmesan','$15.00']]]
+  };
+  const render = d => '<ul class="day-list">' + DAYS[d][1].map(([n, p]) => '<li><span>' + n + '</span><b>' + p + '</b></li>').join('') + '</ul>';
+  const label = img.querySelector('span'), btns = [...document.querySelectorAll('.seg button')];
+  const pick = (b, instant) => {
+    btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+    const d = b.dataset.top;
+    img.style.opacity = .35;
+    setTimeout(() => { const pic = img.querySelector('img'), src = img.dataset[d];
+      if (pic) { if (src) pic.src = src; } else if (label) label.textContent = DAYS[d][0];
+      desc.innerHTML = render(d); img.style.opacity = 1; }, instant || reduce ? 0 : 160);
+  };
+  btns.forEach(b => b.addEventListener('click', () => pick(b)));
+  // open on today's special (Mon–Fri), Toronto time
+  const wd = new Date(new Date().toLocaleString('en-US', {timeZone:'America/Toronto'})).getDay();
+  const today = ['', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', ''][wd];
+  const tb = btns.find(b => b.dataset.top === today);
+  if (tb) { tb.title = 'Today'; tb.innerHTML += '<small style="display:block;font-size:.62rem;line-height:1;margin-top:-6px">today</small>'; pick(tb, true); }
+})();
+
+// Reveal on scroll + counters
+(() => {
+  if (reduce || !('IntersectionObserver' in window)) { document.querySelectorAll('.reveal').forEach(el => el.classList.add('in')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  const co = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target, end = +el.dataset.count, suf = el.dataset.suffix || '', start = end > 1000 ? 1950 : 0; let t0;
+    const step = ts => { t0 = t0 || ts; const p = Math.min((ts - t0) / 1200, 1), k = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(start + (end - start) * k) + (p === 1 ? suf : ''); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step); co.unobserve(el);
+  }), {threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(el => co.observe(el));
+})();
+
+// Hero slideshow: slow crossfade, pauses while hovered or focused or when the tab is hidden
+(() => {
+  const root = document.querySelector('.show'), dots = document.querySelector('.show-dots');
+  if (!root || !dots) return;
+  const slides = [...root.querySelectorAll('.show-slide')], n = slides.length;
+  let k = 0, tm = null, hover = false;
+  dots.innerHTML = slides.map((_, i) => '<button type="button" aria-label="Show photo ' + (i + 1) + ' of ' + n + '"></button>').join('');
+  const show = j => {
+    k = (j + n) % n;
+    slides.forEach((s, i) => { s.classList.toggle('is-active', i === k); s.setAttribute('aria-hidden', i !== k); });
+    [...dots.children].forEach((d, i) => d.setAttribute('aria-current', i === k));
+  };
+  const tick = () => { clearInterval(tm); if (!reduce && !hover && !document.hidden) tm = setInterval(() => show(k + 1), 5500); };
+  dots.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { show([...dots.children].indexOf(b)); tick(); } });
+  root.addEventListener('mouseenter', () => { hover = true; tick(); }); root.addEventListener('mouseleave', () => { hover = false; tick(); });
+  dots.addEventListener('focusin', () => { hover = true; tick(); }); dots.addEventListener('focusout', () => { hover = false; tick(); });
+  document.addEventListener('visibilitychange', tick);
+  let x0 = 0; root.addEventListener('touchstart', e => x0 = e.touches[0].clientX, {passive:true});
+  root.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { show(k + (dx < 0 ? 1 : -1)); tick(); } });
+  show(0); tick();
+})();
+
+// Opening hours + live status (Toronto time)
+(() => {
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  // open/close in hours, Sunday first; null = closed all day
+  const HOURS = { dan: {0:null,1:[8,18],2:[8,18],3:[8,18],4:[8,18],5:[8,18],6:[8,17]} };
+  const fmt = h => { const hh = Math.floor(h) % 24, m = Math.round((h % 1) * 60); return (hh % 12 || 12) + (m ? ':' + String(m).padStart(2,'0') : '') + (hh >= 12 ? 'pm' : 'am'); };
+  const now = new Date(new Date().toLocaleString('en-US', {timeZone:'America/Toronto'}));
+  const d = now.getDay(), hr = now.getHours() + now.getMinutes() / 60;
+  const range = h => h ? fmt(h[0]) + ' – ' + fmt(h[1]) : 'Closed';
+  for (const [loc, hrs] of Object.entries(HOURS)) {
+    document.querySelectorAll('[data-hours="' + loc + '"] tbody').forEach(tb => {
+      [1,2,3,4,5,6,0].forEach(k => { const tr = document.createElement('tr');
+        tr.className = (k === d ? 'is-today ' : '') + (hrs[k] ? '' : 'is-closed');
+        tr.innerHTML = '<th scope="row">' + days[k] + '</th><td>' + range(hrs[k]) + '</td>'; tb.appendChild(tr); });
+    });
+    const t = hrs[d], open = !!t && hr >= t[0] && hr < t[1];
+    let txt;
+    if (open) txt = 'Open now · until ' + fmt(t[1]);
+    else if (t && hr < t[0]) txt = 'Closed · opens ' + fmt(t[0]);
+    else { let k = 1; while (!hrs[(d + k) % 7] && k < 7) k++;
+      txt = 'Closed · opens ' + (k === 1 ? 'tomorrow ' : days[(d + k) % 7] + ' ') + fmt(hrs[(d + k) % 7][0]); }
+    document.querySelectorAll('[data-status="' + loc + '"]').forEach(st => { st.classList.add(open ? 'is-open' : 'is-closed'); st.querySelector('span').textContent = txt; });
+  }
+})();
+
+// Little scooter rides along the header stripe as you scroll
+(() => {
+  const boat = document.querySelector('.boat'), wake = document.querySelector('.wake');
+  const waveY = x => 7;
+  let raf = 0;
+  const move = () => { raf = 0;
+    const max = document.documentElement.scrollHeight - innerHeight, pct = max > 0 ? Math.min(scrollY / max, 1) : 0;
+    const x = 22 + pct * (innerWidth - 44), y = waveY(x);
+    const ang = Math.atan((waveY(x + 4) - waveY(x - 4)) / 8) * 180 / Math.PI;
+    boat.style.left = x + 'px'; boat.style.bottom = (1 + (14 - y) * (12 / 14) - 4) + 'px';
+    boat.style.transform = 'translateX(-50%) rotate(' + ang.toFixed(1) + 'deg)';
+    wake.style.width = x + 'px';
+  };
+  const req = () => { if (!raf) raf = requestAnimationFrame(move); };
+  addEventListener('scroll', req, {passive:true}); addEventListener('resize', req); move();
+})();
+
+// Back to top
+(() => {
+  const b = document.querySelector('.to-top');
+  addEventListener('scroll', () => b.classList.toggle('show', scrollY > 700), {passive:true});
+  b.addEventListener('click', () => { scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}); document.querySelector('.brand').focus(); });
+})();
+</script>
+</body>
+</html>

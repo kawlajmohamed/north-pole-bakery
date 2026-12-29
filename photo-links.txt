@@ -1,0 +1,49 @@
+# Paste photo links here, one per line:   photo-name: link
+# How to get a link: on Pinterest, press and hold the photo (right-click on a laptop)
+# and choose "Copy image address" / "Copy image link". The link should end in
+# .jpg, .png or .webp, e.g. https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg
+# A photo uploaded to the photos folder with the same name wins over a link.
+# Lines starting with # are ignored. Delete the # before a line to use it.
+# The words in [brackets] are what to search on Pinterest. Delete them when you paste.
+
+# --- Top slideshow ---
+# hero-cannoli:          [ricotta cannoli italian bakery]
+# hero-pizza:            [italian bakery pizza focaccia]
+# hero-pasta:            [homemade lasagna tray]
+# hero-bakery:           [old italian bakery counter]
+
+# --- Weekly specials (one per day button) ---
+# day-monday:            [spaghetti and lasagna]
+# day-tuesday:           [pasta rapini]
+# day-wednesday:         [homemade ravioli tomato sauce]
+# day-thursday:          [roast chicken plate potatoes]
+# day-friday:            [eggplant parmigiana]
+
+# --- Menu cards ---
+# menu-cannoli:          [cannoli close up]
+# menu-rum-balls:        [italian rum balls almond cherry cookies]
+# menu-arancini:         [arancini]
+# menu-pizza-slice:      [pepperoni pizza slice bakery]
+# menu-focaccia:         [tomato focaccia]
+# menu-mini-pizza:       [mini pizza]
+# menu-meatballs:        [meatballs tomato sauce]
+# menu-veal-sandwich:    [veal cutlet sandwich]
+# menu-meatball-sandwich:[meatball sub]
+# menu-peppers-sandwich: [fried peppers sandwich]
+# menu-espresso:         [espresso cup]
+# menu-cappuccino:       [cappuccino italian]
+
+# --- Our Story and Catering ---
+# story:                 [best: a real photo of Lucy at the counter]
+# catering:              [italian catering trays]
+
+# --- Section backgrounds (optional) ---
+# Patterns or textures behind a whole section. The writing sits on solid cards so it stays readable.
+# bg-home:               [italian tile pattern]
+# bg-specials:           [linen tablecloth texture]
+# bg-menu:               [italian tile pattern]
+# bg-story:              [vintage italian kitchen]
+# bg-reviews:
+# bg-catering:
+# bg-visit:
+# bg-footer:             [red and white checkered tablecloth]
